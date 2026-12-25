@@ -1,6 +1,6 @@
 # SoftPoke documentation
 
-> SoftPoke 1.0.0 is for Unreal Engine 5.8 (Windows 64). VR is experimental (the controller path was checked on one headset setup, see [VR](VR.md)) and the built-in webcam tracker runs on an experimental engine plugin; see the [changelog and known issues](ChangelogFaq.md).
+> SoftPoke 1.0.0 is for Unreal Engine 5.8 and 5.9 (Windows 64, one package per engine version). VR is experimental (the controller path was checked on one headset setup, see [VR](VR.md)) and the built-in webcam tracker runs on an experimental engine plugin; see the [changelog and known issues](ChangelogFaq.md).
 
 SoftPoke makes the skin of a skinned character dent, bulge and slide under your hand in real time. A baked finite-element response is solved on the GPU every frame and applied through a Deformer Graph. You touch the character with your own hand: tracked by a webcam (the tracker is built into the plugin, no Python needed) or, experimentally, by OpenXR hand tracking in VR. Full-body baking is supported. **Adult humanoid characters only.**
 

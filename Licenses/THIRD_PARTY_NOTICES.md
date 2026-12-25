@@ -13,7 +13,7 @@ The package (`Source/SoftPokeRuntime`, `Source/SoftPokeEditor`, `Shaders/`, `Con
 
 ## Unreal Engine
 
-The plugin is compiled against Unreal Engine 5.8 modules (Core, Engine, RenderCore, RHI, Renderer, OptimusCore / DeformerGraph, ComputeFramework, DeveloperSettings, Sockets, Json, HeadMountedDisplay, InputCore, and in the editor UnrealEd and related modules). Engine code is governed by the Unreal Engine EULA and is not redistributed with the plugin. The plugin requires the engine plugins `DeformerGraph` and `ComputeFramework`, and optionally `NNERuntimeORT` (the built-in webcam tracker; experimental / beta in UE 5.8: check the engine's own `.uplugin`).
+The plugin is compiled against Unreal Engine 5.8 or 5.9 modules (one build per engine version) (Core, Engine, RenderCore, RHI, Renderer, OptimusCore / DeformerGraph, ComputeFramework, DeveloperSettings, Sockets, Json, HeadMountedDisplay, InputCore, and in the editor UnrealEd and related modules). Engine code is governed by the Unreal Engine EULA and is not redistributed with the plugin. The plugin requires the engine plugins `DeformerGraph` and `ComputeFramework`, and optionally `NNERuntimeORT` (the built-in webcam tracker; experimental / beta in UE 5.8 and 5.9: check the engine's own `.uplugin`).
 
 ## Interfaces and conventions (no code copied)
 

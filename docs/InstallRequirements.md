@@ -6,13 +6,13 @@
 
 | Item | Requirement |
 |---|---|
-| Engine | Unreal Engine **5.8** only (the plugin uses engine-internal Deformer Graph and render-graph interfaces that change between versions). |
+| Engine | Unreal Engine **5.8 or 5.9**, one package per version (the plugin uses engine-internal Deformer Graph and render-graph interfaces that change between versions). |
 | Platform | **Windows 10/11, 64-bit** only (`SupportedTargetPlatforms`: Win64). No Linux, Mac, console or mobile. |
 | Graphics API | **DirectX 12 with Shader Model 6.** All 57 compute kernels are compiled for SM6 PC platforms only. With DirectX 11 or SM5 the solver switches itself off with one warning and the mesh stays undeformed (no crash). |
 | GPU | **NVIDIA RTX** is the validated vendor. AMD and Intel GPUs: **not tested (expected to work on DX12 SM6 GPUs, not validated)**. |
-| Engine plugins | `Deformer Graph` and `Compute Framework` (declared dependencies; enabling SoftPoke enables them). For OpenXR hand input also `OpenXR` and `OpenXR Hand Tracking` ([VR page](VR.md)). For the built-in webcam tracker: `NNERuntimeORT` (the engine's ONNX Runtime plugin for the Neural Network Engine, NNE; it is **experimental / beta in UE 5.8**, declared as an optional dependency of SoftPoke and enabled with it; without it the rest of SoftPoke works but the built-in webcam tracker does not). For the optional `py` console commands that these docs use to drive the editor from Python: `Python Editor Script Plugin` (SoftPoke's own code does not use it). |
+| Engine plugins | `Deformer Graph` and `Compute Framework` (declared dependencies; enabling SoftPoke enables them). For OpenXR hand input also `OpenXR` and `OpenXR Hand Tracking` ([VR page](VR.md)). For the built-in webcam tracker: `NNERuntimeORT` (the engine's ONNX Runtime plugin for the Neural Network Engine, NNE; it is **experimental / beta in UE 5.8 and 5.9**, declared as an optional dependency of SoftPoke and enabled with it; without it the rest of SoftPoke works but the built-in webcam tracker does not). For the optional `py` console commands that these docs use to drive the editor from Python: `Python Editor Script Plugin` (SoftPoke's own code does not use it). |
 | Webcam input | A webcam. The built-in tracker needs nothing else, **no Python** ([Built-in webcam tracker](NativeTracking.md)). Advanced option: a separate Python tracker ([Webcam tracker guide](WebcamTracker.md)). Not needed for VR hand tracking or if you drive the hand yourself. |
-| C++ toolchain | **Needed to package a game, always, also for a Blueprint-only project** (a project that enables a code plugin such as SoftPoke is built with a small temporary C++ target). Visual Studio or Build Tools with a UE 5.8-accepted MSVC compiler and a Windows SDK: see [Build tools for packaging](#build-tools-for-packaging). **Also needed** if you copy the plugin source into your project's `Plugins` folder. **Whether the editor needs one after a Fab / Epic Games Launcher install depends on what the launcher delivers:** Fab builds code plugins for each engine version, but whether a built copy or the source reaches your PC was not verified by the publisher. **It is needed** if the editor reports missing modules or asks to compile the plugin: see [Install](#install). |
+| C++ toolchain | **Needed to package a game, always, also for a Blueprint-only project** (a project that enables a code plugin such as SoftPoke is built with a small temporary C++ target). Visual Studio or Build Tools with an MSVC compiler that your engine version accepts and a Windows SDK: see [Build tools for packaging](#build-tools-for-packaging). **Also needed** if you copy the plugin source into your project's `Plugins` folder. **Whether the editor needs one after a Fab / Epic Games Launcher install depends on what the launcher delivers:** Fab builds code plugins for each engine version, but whether a built copy or the source reaches your PC was not verified by the publisher. **It is needed** if the editor reports missing modules or asks to compile the plugin: see [Install](#install). |
 | Baking your own character | An internet connection and a 64-bit **Python 3.12** from python.org for the **Set up** button; about 1.5 GB for the CPU packages, plus about 2 GB for the optional GPU packages; 1-3 GB of work space per body. See [Bake Your Own Character](BakeYourOwnCharacter.md). |
 
 **Minimum hardware:** not yet defined. Only one GPU model (an RTX 4090) has been measured; other GPUs have not been tested. Treat any other card as untested.
@@ -30,14 +30,14 @@
 | Way | What happens | C++ toolchain on your PC |
 |---|---|---|
 | **From Fab / the Epic Games Launcher** ("Install to Engine") | Fab builds code plugins for each engine version and the launcher installs the result. What exactly reaches your PC (a built copy or the source) was not verified by the publisher. | **Not needed if the editor loads the plugin without compiling. Needed if the editor reports missing modules or asks to compile the plugin. Needed to package a game** (last row). |
-| **Copy the plugin source** into `<YourProject>/Plugins/SoftPoke` | The editor asks to compile the plugin the first time the project opens (5-15 minutes). | **Needed:** Visual Studio or Build Tools with a UE 5.8-accepted MSVC compiler, see [Build tools for packaging](#build-tools-for-packaging). A Blueprint-only project becomes a C++-capable project this way. |
+| **Copy the plugin source** into `<YourProject>/Plugins/SoftPoke` | The editor asks to compile the plugin the first time the project opens (5-15 minutes). | **Needed:** Visual Studio or Build Tools with an MSVC compiler that your engine version accepts, see [Build tools for packaging](#build-tools-for-packaging). A Blueprint-only project becomes a C++-capable project this way. |
 | **Package a game** (Platforms > Windows > Package Project), any project, also Blueprint-only | The build compiles a small temporary C++ target for the project (see [Build tools for packaging](#build-tools-for-packaging)). | **Always needed.** |
 
 **Where is the plugin folder?** These docs write `Plugins/SoftPoke/...` for the SoftPoke plugin folder. For a copy it is `<YourProject>/Plugins/SoftPoke`. For a launcher install it is a folder that the launcher chose (under the engine or under your project; the exact location was not verified): if you cannot find it, search your drives for `SoftPoke.uplugin`. A plugin folder inside the engine is often read-only: copy files that you want to run or edit (for example `Tools/...`) to a writable folder.
 
 Steps:
 
-1. Install the plugin by one of the ways above. After a launcher install the plugin appears in **Edit > Plugins** in every UE 5.8 project; for a copy, open the project and let the editor compile when asked.
+1. Install the plugin by one of the ways above. After a launcher install the plugin appears in **Edit > Plugins** in every project of that engine version; for a copy, open the project and let the editor compile when asked.
 2. **Edit > Plugins**, enable **SoftPoke**, restart.
 3. Check the log: `LogSoftPoke` lines at start-up and no module load error.
 
@@ -72,14 +72,14 @@ Cook for **Windows, DirectX 12 (SM6)**. Before cooking: the skeletal mesh asset 
 2. Click **Modify** (or **Install**) and tick the workload **Desktop development with C++**.
 3. On the **Individual components** tab, tick:
    * `MSVC v143 - VS 2022 C++ x64/x86 build tools (v14.44-17.14)`
-   * `Windows 11 SDK (10.0.22621.0)` (Unreal Engine 5.8 accepts any Windows SDK from 10.0.19041.0 up)
-4. Install. You do not need to install .NET separately; Unreal Engine 5.8 ships its own.
+   * `Windows 11 SDK (10.0.22621.0)` (Unreal Engine 5.8 accepts any Windows SDK from 10.0.19041.0 up, 5.9 needs 10.0.22621.0 or newer)
+4. Install. You do not need to install .NET separately; Unreal Engine ships its own.
 
 **Import the component list instead.** The plugin ships a Visual Studio configuration file with these two components: `Extras/BuildTools/SoftPoke.vsconfig` (in the SoftPoke plugin folder). In the Visual Studio Installer choose **More > Import configuration**, pick that file, then install. We have not verified that these two components alone are enough on a clean PC, so if packaging reports a missing component, also tick the workload **Desktop development with C++** as in the manual steps.
 
-**Compiler version rule.** Unreal Engine 5.8 checks the version of the MSVC compiler, not only the Visual Studio version. It needs at least 14.38.33130 and refuses MSVC 14.39 to 14.43, 14.44.0 to 14.44.35210 and 14.50.0 to 14.50.35722 (known compiler bugs). The 14.44 component above is the one Epic recommends for Visual Studio 2022.
+**Compiler version rule.** Unreal Engine 5.8 and 5.9 check the version of the MSVC compiler, not only the Visual Studio version. They need at least 14.38.33130 and refuse MSVC 14.39 to 14.43, 14.44.0 to 14.44.35210 and 14.50.0 to 14.50.35722 (known compiler bugs); 5.9 also refuses 14.51. The 14.44 component above is the one Epic recommends for Visual Studio 2022.
 
-**Visual Studio 2026 18.0 to 18.2:** the default compiler in these versions (MSVC 14.50.35717) is refused by Unreal Engine 5.8. Either add the 14.44 component above, or update Visual Studio to a version that includes MSVC 14.50.35723 or newer.
+**Visual Studio 2026 18.0 to 18.2:** the default compiler in these versions (MSVC 14.50.35717) is refused by Unreal Engine 5.8 and 5.9. Either add the 14.44 component above, or update Visual Studio to a version that includes MSVC 14.50.35723 or a newer 14.50.
 
 **License.** Visual Studio Community and Build Tools have license terms from Microsoft. Check that they cover your use before installing (<https://visualstudio.microsoft.com/vs/community/>, <https://visualstudio.microsoft.com/downloads/>).
 

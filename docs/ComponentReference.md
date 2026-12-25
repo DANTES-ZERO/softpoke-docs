@@ -272,7 +272,7 @@ A push, release or knead makes the whole touched region wave, out to its base an
 | `ResetDumpBudget` | `void ResetDumpBudget()` | Development: restart the dump budget. (BlueprintCallable) |
 | `HasPenetrationSurfaces` | `bool HasPenetrationSurfaces()` | True when the skin surfaces for the penetration limiter are available. (BlueprintPure) |
 | `RecreateSolvers` | `void RecreateSolvers()` | Destroys and recreates the region solvers (after assigning a new `BodyAsset` at run time). (BlueprintCallable) |
-| `PrefetchRegions` | `int32 PrefetchRegions(FName RegionName)` | Starts loading a region and its mirror partner (`NAME_None` = all). Returns the number of units requested. (BlueprintCallable) |
+| `PrefetchRegions` | `int32 PrefetchRegions(FName RegionName)` | Starts loading a region and its mirror partner (`NAME_None` = all). The request stays open until the data is loaded or `EvictRegions` is called; regions that do not fit `VramBudgetMB` wait for free memory. Returns the number of units requested. (BlueprintCallable) |
 | `EvictRegions` | `int32 EvictRegions(FName RegionName, bool bIgnoreCooldown)` | Evicts resident regions that are not in contact (`NAME_None` = all). Returns the number evicted. (BlueprintCallable) |
 | `AreRegionsReady` | `bool AreRegionsReady(FName RegionName)` | True when every region (or the named one) is resident. (BlueprintPure) |
 | `SetDentOverlayEnabled` | `void SetDentOverlayEnabled(bool bEnable)` | Turns the overlay on or off at run time. (BlueprintCallable) |

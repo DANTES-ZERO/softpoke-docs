@@ -9,7 +9,7 @@ How it works: the camera is read with Windows Media Foundation on a capture thre
 ## Requirements
 
 * Windows 64, a webcam (USB or built-in; 720p at 30 fps recommended).
-* The engine plugin **NNERuntimeORT** (ONNX Runtime for the Neural Network Engine, NNE). It ships with the engine but is **experimental / beta in UE 5.8**: it can change or have problems that SoftPoke cannot fix. SoftPoke declares it as an optional dependency and enables it with itself. If you disable it, the native source reports "NNERuntimeORTCpu is not available" and the rest of SoftPoke works as before.
+* The engine plugin **NNERuntimeORT** (ONNX Runtime for the Neural Network Engine, NNE). It ships with the engine but is **experimental / beta in UE 5.8 and 5.9**: it can change or have problems that SoftPoke cannot fix. SoftPoke declares it as an optional dependency and enables it with itself. If you disable it, the native source reports "NNERuntimeORTCpu is not available" and the rest of SoftPoke works as before.
 * For `Backend = DirectML`: the D3D12 RHI (SoftPoke needs it anyway).
 
 ## Set up (two minutes)

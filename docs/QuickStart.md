@@ -17,7 +17,7 @@ Unfamiliar words (SPB, region, quality gate, Groom, NNE, PIE, ...) are explained
 
 ## Part A: the sample character
 
-The package includes one **sample character** (an adult woman, already baked) and two demo maps. You need Unreal Engine 5.8 on Windows, a GPU that runs DirectX 12 with Shader Model 6 ([requirements](InstallRequirements.md)), and a webcam (or a video file of your hand).
+The package includes one **sample character** (an adult woman, already baked) and two demo maps. You need Unreal Engine 5.8 or 5.9 on Windows, a GPU that runs DirectX 12 with Shader Model 6 ([requirements](InstallRequirements.md)), and a webcam (or a video file of your hand).
 
 **How long it takes.** About **10 minutes of hands-on time, plus 5-20 minutes of one-time shader compiling** (and 5-15 minutes more if the plugin itself is compiled on your PC) that you only wait for:
 
@@ -30,8 +30,8 @@ The package includes one **sample character** (an adult woman, already baked) an
 ### Steps
 
 1. **Install the plugin** as described in [Install and Requirements](InstallRequirements.md#install) and open your project.
-2. **Enable it.** **Edit > Plugins**, search "SoftPoke", tick **Enabled**. It also enables the engine plugins *Deformer Graph* and *Compute Framework*. For the hair map check that the **Groom** plugin (the engine's HairStrands) is enabled. For the webcam check that **NNERuntimeORT** is enabled (it comes with SoftPoke as an optional dependency; Epic marks it experimental / beta in UE 5.8). Restart the editor when asked.
-3. **Use DirectX 12.** **Project Settings > Platforms > Windows**: **Default RHI** = **DirectX 12**. A new UE 5.8 project usually has this already: then change nothing. If you change it, restart the editor.
+2. **Enable it.** **Edit > Plugins**, search "SoftPoke", tick **Enabled**. It also enables the engine plugins *Deformer Graph* and *Compute Framework*. For the hair map check that the **Groom** plugin (the engine's HairStrands) is enabled. For the webcam check that **NNERuntimeORT** is enabled (it comes with SoftPoke as an optional dependency; Epic marks it experimental / beta in UE 5.8 and 5.9). Restart the editor when asked.
+3. **Use DirectX 12.** **Project Settings > Platforms > Windows**: **Default RHI** = **DirectX 12**. A new project usually has this already: then change nothing. If you change it, restart the editor.
 4. **Check that the plugin loaded.** Open **Window > Output Log** (Developer Tools), type `SoftPoke.Cmd list_regions` into the **Cmd** box at the bottom of the Output Log and press Enter. A usage warning from SoftPoke proves that the commands are registered.
 5. **Show plugin content.** In the Content Browser open the **Settings** menu (gear button) and tick **Show Plugin Content**.
 6. **Open the demo map.** **SoftPoke Content > SoftPokeSample > Maps > `L_DemoPoke`**. Both demo maps show a visible natural hand that follows your tracked hand. They work in a default project (deferred shading, TSR, Lumen): see [Rendering settings](InstallRequirements.md#rendering-settings). You do not have to change any render setting: each map brings its own exposure, lights and floor, so it looks the same in any project.
@@ -57,7 +57,7 @@ If the hand does not follow or the skin does not deform, see [If nothing happens
 
 ## Part B: your own MetaHuman
 
-**Supported:** MetaHumans made with the MetaHuman plugin / MetaHuman Creator for UE 5.8, in your own project. SoftPoke contains no MetaHuman meshes, textures or face poses. The bake tool recognises the MetaHuman skeleton names.
+**Supported:** MetaHumans made with the MetaHuman plugin / MetaHuman Creator, in your own project (tested with MetaHumans from UE 5.8; not yet tested with MetaHumans created in UE 5.9). SoftPoke contains no MetaHuman meshes, textures or face poses. The bake tool recognises the MetaHuman skeleton names.
 
 **The MetaHuman licence is yours to check.** SoftPoke bakes data from your MetaHuman's body mesh and that data stays in your project; whether you may use or ship a MetaHuman is governed by Epic's MetaHuman terms, which SoftPoke cannot interpret for you. Please read them.
 

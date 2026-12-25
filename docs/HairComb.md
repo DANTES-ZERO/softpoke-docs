@@ -122,7 +122,7 @@ Enable it with `bManageHairLOD = true` on the `SoftPokeHairCollision` component 
 3. **VR thresholds.** For a VR eye with a 90 degree field of view the engine switches at `screen size = 2 * R / d` (R = radius of the Groom's bounds, d = distance to the head). A screen size just under 1.0 gives cards at any distance except when a hand forces strands.
 4. Keep the rules for combing: simulation on, collision on, the guides unchanged.
 
-Known limits: (1) the strands-to-cards switch pops (UE 5.8 has no dithered transition for Grooms); the cards are a little paler and flatter than the strands. (2) While a hand is near, LOD 0 is forced and the strands cost more than a strands-only Groom that reduces strands with distance: the saving is for the time the hand is away from the head. (3) With Instanced Stereo on, strand hair under TSR was drawn in the wrong place in `-emulatestereo` (not checked on a headset). (4) The hair LOD manager was tested with `-emulatestereo` only, not with a headset.
+Known limits: (1) the strands-to-cards switch pops (UE 5.8 and 5.9 have no dithered transition for Grooms); the cards are a little paler and flatter than the strands. (2) While a hand is near, LOD 0 is forced and the strands cost more than a strands-only Groom that reduces strands with distance: the saving is for the time the hand is away from the head. (3) With Instanced Stereo on, strand hair under TSR was drawn in the wrong place in `-emulatestereo` (not checked on a headset). (4) The hair LOD manager was tested with `-emulatestereo` only, not with a headset.
 
 ## Limits
 

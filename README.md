@@ -1,12 +1,12 @@
 # SoftPoke documentation
 
-Documentation for **SoftPoke 1.0.0**, an Unreal Engine 5.8 code plugin by DANTES-ZERO, sold on Fab.
+Documentation for **SoftPoke 1.0.0**, an Unreal Engine 5.8 / 5.9 code plugin by DANTES-ZERO, sold on Fab.
 
 **This repository contains documentation only.** It has no plugin source code, no assets and no binaries. It is not the plugin.
 
 ## Overview
 
-**Poke, grab and knead a character's skin with your own hand: a real-time soft-tissue deformation plugin for Unreal Engine 5.8.**
+**Poke, grab and knead a character's skin with your own hand: a real-time soft-tissue deformation plugin for Unreal Engine 5.8 and 5.9.**
 
 SoftPoke makes the skin of a skinned adult humanoid character dent, bulge and slide under a hand, in real time. A baked finite-element response (skin, fat, muscle) is solved on the GPU every frame and applied through a Deformer Graph. The hand comes from a webcam (built-in tracker, no Python), a video file, your own code, or, in VR (experimental), OpenXR hand tracking or motion controllers.
 
@@ -30,7 +30,7 @@ SoftPoke makes the skin of a skinned adult humanoid character dent, bulge and sl
 
 ### Requirements
 
-* Unreal Engine 5.8 only. Windows 10/11, 64-bit only. DirectX 12 with Shader Model 6.
+* Unreal Engine 5.8 or 5.9 (one package per version). Windows 10/11, 64-bit only. DirectX 12 with Shader Model 6.
 * **GPU:** NVIDIA RTX is the validated vendor, but only an RTX 4090 was measured. Every other card, NVIDIA or not, is untested.
 * **C++ toolchain:** packaging a game always needs one, also for a Blueprint-only project (MSVC v14.44 build tools and Windows 11 SDK 22621; a Visual Studio component list is included). Whether the editor also needs one after a Fab install depends on what Fab delivers to your PC, which was not verified.
 * Your own character needs a bake first. The skin must be a separate, watertight mesh without clothes, hair, eyes or teeth. The bake needs 64-bit Python 3.12 and a one-time download of about 1.5 GB; one limb in Draft quality takes about 10 minutes, a whole body up to several hours. The sample character is already baked and the demo maps work without a bake.
@@ -46,7 +46,7 @@ Video memory of the game process in the packaged VR demo, peak of a tour: 5.6 GB
 ### Limits
 
 * **Version 1.0.0:** interfaces and documentation can still change.
-* **Webcam:** a phone used as a webcam was tested, a physical USB webcam was not; depth is approximate; the engine's NNERuntimeORT plugin is experimental in UE 5.8.
+* **Webcam:** a phone used as a webcam was tested, a physical USB webcam was not; depth is approximate; the engine's NNERuntimeORT plugin is experimental in UE 5.8 and 5.9.
 * A small-deformation model, not a medical simulation. Separate clothes do not deform with the skin; only the hand touches the skin; the face follows the head bone only.
 * Adult humanoid characters only.
 * The full list of what was and was not verified is in [Changelog, known issues, FAQ](docs/ChangelogFaq.md).
@@ -96,7 +96,7 @@ Use the Issues tab of this repository. Please include:
 * the headset, if the problem is about VR,
 * an excerpt of `Saved/Logs/<Project>.log` (the `LogSoftPoke` lines), and for bake problems the files `manifest.json` and `quality_report.json` from the bake work folder.
 
-Do not attach models you have no right to share. Support covers the unmodified plugin and the supported matrix (Windows 64, UE 5.8, D3D12 SM6, NVIDIA RTX validated, adult humanoid characters). It does not include custom bakes. See also [SUPPORT.md](SUPPORT.md).
+Do not attach models you have no right to share. Support covers the unmodified plugin and the supported matrix (Windows 64, UE 5.8 or 5.9, D3D12 SM6, NVIDIA RTX validated, adult humanoid characters). It does not include custom bakes. See also [SUPPORT.md](SUPPORT.md).
 
 ## Copyright
 

@@ -98,11 +98,11 @@ Levers, cheapest first: `StylizeStrength` 0 (removes the stylize passes), `bJigg
 
 ## Platform limits
 
-Unreal Engine 5.8, Windows 64, DirectX 12 with Shader Model 6. NVIDIA RTX validated; AMD / Intel: not tested (expected to work on DX12 SM6 GPUs, not validated). With DirectX 11 / SM5 the solver is off (one warning, no crash). The solver is created in Play-In-Editor, Simulate and game worlds, not in the plain editor viewport unless `bSolveInEditor` is on.
+Unreal Engine 5.8 or 5.9, Windows 64, DirectX 12 with Shader Model 6. NVIDIA RTX validated; AMD / Intel: not tested (expected to work on DX12 SM6 GPUs, not validated). With DirectX 11 / SM5 the solver is off (one warning, no crash). The solver is created in Play-In-Editor, Simulate and game worlds, not in the plain editor viewport unless `bSolveInEditor` is on.
 
 ## OpenXR hand input (experimental, bare hands not tested on a headset)
 
-`SoftPokeHandSourceOpenXR` reads the runtime through the engine's `IHandTracker` and, for validity and size, `IXRTrackingSystem::GetHandTrackingState` (UE 5.8; the older `DeviceVisualType == Hand` check of `FXRMotionControllerData` does not exist in 5.8 - this API only describes hands).
+`SoftPokeHandSourceOpenXR` reads the runtime through the engine's `IHandTracker` and, for validity and size, `IXRTrackingSystem::GetHandTrackingState` (UE 5.8; the older `DeviceVisualType == Hand` check of `FXRMotionControllerData` does not exist in 5.8 and 5.9 - this API only describes hands).
 
 * **Validity:** a hand is used only when the runtime says it is tracked (`IHandTracker` flag) and the tracking system's hand state is valid (`FXRHandTrackingState::bValid`, `TrackingStatus == Tracked`). `bAcceptUntracked` skips both checks (last known joints).
 * **Per joint:** the engine gives one validity flag for the whole hand, not one per joint. SoftPoke drops the whole frame when any of the 26 joints has a non-finite position or a zero rotation, so a half-valid hand never reaches the limiter or the visible mesh.
